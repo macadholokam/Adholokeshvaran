@@ -33,7 +33,8 @@
     width: 100%;
     min-height: 100dvh;
     background-color: var(--bg-deep);
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
   }
 
   body {
@@ -47,25 +48,26 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+    padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
   }
 
   .app-shell {
     width: 100%;
-    max-width: 960px;
-    min-height: calc(100dvh - 24px);
+    max-width: 1100px;
+    min-height: calc(100dvh - 26px);
+    margin: auto 0;
     display: flex;
     flex-direction: column;
     gap: 12px;
   }
 
   body.cinema-mode {
-    padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+    padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
   }
 
   body.cinema-mode .app-shell {
-    max-width: 100%;
-    min-height: 100dvh;
+    max-width: 1220px;
+    min-height: calc(100dvh - 20px);
   }
 
   /* Top Bar */
@@ -76,24 +78,27 @@
     padding-bottom: 8px;
     border-bottom: 1px solid rgba(212, 175, 55, 0.35);
     gap: 8px;
+    flex-shrink: 0;
   }
 
   .brand-wrap {
     display: flex;
     flex-direction: column;
+    min-width: 0;
   }
 
   .brand-title {
-    font-size: clamp(0.95rem, 3vw, 1.35rem);
+    font-size: clamp(0.95rem, 2.8vw, 1.35rem);
     font-weight: 800;
     background: linear-gradient(180deg, #fff6c2 0%, #f2c44d 50%, #a36d12 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.45));
+    line-height: 1.25;
   }
 
   .brand-sub {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     letter-spacing: 1.5px;
     text-transform: uppercase;
     color: var(--gold-bright);
@@ -110,9 +115,9 @@
     background: rgba(212, 175, 55, 0.12);
     border: 1px solid rgba(212, 175, 55, 0.55);
     color: var(--gold-bright);
-    padding: 6px 9px;
+    padding: 7px 11px;
     border-radius: 8px;
-    font-size: 0.76rem;
+    font-size: 0.78rem;
     font-weight: 600;
     cursor: pointer;
     transition: 0.2s;
@@ -191,11 +196,11 @@
   }
 
   .hero-desc {
-    max-width: 480px;
-    font-size: 0.88rem;
+    max-width: 500px;
+    font-size: 0.9rem;
     color: var(--text-muted);
     margin-bottom: 20px;
-    line-height: 1.5;
+    line-height: 1.55;
   }
 
   .name-box {
@@ -256,8 +261,8 @@
   #game-screen {
     display: none;
     flex: 1;
-    grid-template-columns: 1fr 220px;
-    gap: 14px;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    gap: 16px;
     align-items: stretch;
   }
 
@@ -266,51 +271,63 @@
     flex-direction: column;
     gap: 12px;
     justify-content: space-between;
+    min-width: 0;
   }
 
-  /* Top Info Row: Contestant, Timer, Lifelines */
+  /* Top Info Row: Contestant & Timer */
   .stage-hud {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
+    flex-direction: column;
     gap: 10px;
     background: var(--panel-bg);
     border: 1px solid rgba(212, 175, 55, 0.35);
     border-radius: 14px;
-    padding: 10px 14px;
+    padding: 12px 14px;
+  }
+
+  .hud-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
   }
 
   .contestant-info {
     display: flex;
     flex-direction: column;
+    min-width: 0;
   }
 
   .contestant-name {
-    font-size: 0.9rem;
+    font-size: 0.96rem;
     font-weight: 700;
     color: var(--gold-bright);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .prize-now {
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     color: #cbd5e1;
   }
 
   /* Timer Ring */
   .timer-circle {
-    width: 52px;
-    height: 52px;
+    width: 54px;
+    height: 54px;
     border-radius: 50%;
     border: 3px solid var(--gold-mid);
     background: #070a1c;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     font-weight: 800;
     color: var(--gold-bright);
     box-shadow: 0 0 14px rgba(212, 175, 55, 0.35);
+    flex-shrink: 0;
   }
 
   .timer-circle.danger {
@@ -324,29 +341,42 @@
     50% { transform: scale(1.08); }
   }
 
+  /* Accessible Full-Width Lifelines Bar */
   .lifelines-bar {
-    display: flex;
-    gap: 7px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    width: 100%;
   }
 
   .lifeline-btn {
-    background: linear-gradient(145deg, #17204d, #0b102c);
+    background: linear-gradient(145deg, #1b265c, #0c1230);
     border: 1.5px solid var(--gold-mid);
     color: var(--gold-bright);
-    border-radius: 10px;
-    padding: 7px 10px;
-    font-size: 0.74rem;
+    border-radius: 12px;
+    padding: 11px 10px;
+    min-height: 46px;
+    font-family: inherit;
+    font-size: clamp(0.82rem, 2.2vw, 0.94rem);
     font-weight: 700;
     cursor: pointer;
     transition: 0.2s;
     display: flex;
     align-items: center;
-    gap: 4px;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    white-space: nowrap;
   }
 
   .lifeline-btn:hover:not(:disabled) {
-    background: rgba(212, 175, 55, 0.22);
+    background: rgba(212, 175, 55, 0.24);
+    border-color: var(--gold-bright);
     transform: translateY(-2px);
+  }
+
+  .lifeline-btn:active:not(:disabled) {
+    transform: scale(0.97);
   }
 
   .lifeline-btn:disabled {
@@ -354,6 +384,7 @@
     text-decoration: line-through;
     cursor: not-allowed;
     border-color: #475569;
+    box-shadow: none;
   }
 
   /* Host Speech Box */
@@ -363,7 +394,7 @@
     border-left: 6px solid var(--gold-mid);
     border-radius: 12px;
     padding: 11px 14px;
-    font-size: 0.9rem;
+    font-size: clamp(0.84rem, 2.2vw, 0.94rem);
     font-weight: 700;
     display: flex;
     align-items: center;
@@ -385,24 +416,29 @@
     text-align: center;
     box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7), inset 0 0 22px rgba(212, 175, 55, 0.12);
     position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
   }
 
   .q-meta {
     display: inline-block;
-    font-size: 0.74rem;
+    font-size: 0.76rem;
     font-weight: 700;
     letter-spacing: 1.2px;
     text-transform: uppercase;
     color: var(--gold-bright);
     background: rgba(212, 175, 55, 0.16);
-    padding: 4px 12px;
+    padding: 5px 14px;
     border-radius: 99px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
   }
 
   .q-text {
     font-family: 'Noto Sans Malayalam', 'Poppins', sans-serif;
-    font-size: clamp(1.05rem, 3vw, 1.35rem);
+    font-size: clamp(1.05rem, 2.8vw, 1.38rem);
     font-weight: 700;
     line-height: 1.5;
     color: #fff;
@@ -419,10 +455,11 @@
     background: linear-gradient(145deg, #11183d, #090d24);
     border: 1.5px solid rgba(212, 175, 55, 0.55);
     border-radius: 14px;
-    padding: 13px 15px;
+    padding: 14px 16px;
+    min-height: 54px;
     color: #fff;
     font-family: 'Poppins', 'Noto Sans Malayalam', sans-serif;
-    font-size: clamp(0.9rem, 2.5vw, 1.02rem);
+    font-size: clamp(0.9rem, 2.3vw, 1.04rem);
     font-weight: 600;
     text-align: left;
     cursor: pointer;
@@ -442,7 +479,7 @@
   .opt-label {
     color: var(--gold-bright);
     font-weight: 800;
-    font-size: 0.95rem;
+    font-size: 0.96rem;
     flex-shrink: 0;
   }
 
@@ -493,13 +530,13 @@
 
   .btn-lock {
     flex: 1;
-    padding: 13px;
+    padding: 14px;
     border-radius: 12px;
     border: none;
     background: linear-gradient(135deg, #d97706, #fbbf24);
     color: #070a1c;
     font-weight: 800;
-    font-size: 0.95rem;
+    font-size: 0.96rem;
     cursor: pointer;
     display: none;
     box-shadow: 0 6px 20px rgba(245, 158, 11, 0.45);
@@ -507,25 +544,25 @@
 
   .btn-next {
     flex: 1;
-    padding: 13px;
+    padding: 14px;
     border-radius: 12px;
     border: none;
     background: linear-gradient(135deg, #059669, #34d399);
     color: #050714;
     font-weight: 800;
-    font-size: 0.95rem;
+    font-size: 0.96rem;
     cursor: pointer;
     display: none;
   }
 
   .btn-quit {
-    padding: 13px 16px;
+    padding: 14px 18px;
     border-radius: 12px;
     background: rgba(239, 68, 68, 0.14);
     border: 1px solid rgba(239, 68, 68, 0.55);
     color: #fca5a5;
     font-weight: 700;
-    font-size: 0.84rem;
+    font-size: 0.86rem;
     cursor: pointer;
   }
 
@@ -553,17 +590,18 @@
   .ladder-list {
     display: flex;
     flex-direction: column-reverse;
-    gap: 4px;
+    gap: 3px;
     flex: 1;
-    justify-content: center;
+    justify-content: space-between;
   }
 
   .ladder-step {
     display: flex;
     justify-content: space-between;
-    padding: 6px 10px;
-    border-radius: 8px;
-    font-size: 0.8rem;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 7px;
+    font-size: 0.78rem;
     font-weight: 600;
     color: #cbd5e1;
     border: 1px solid transparent;
@@ -572,18 +610,19 @@
   .ladder-step.milestone {
     color: var(--gold-bright);
     font-weight: 800;
+    background: rgba(212, 175, 55, 0.08);
   }
 
   .ladder-step.current {
-    background: linear-gradient(90deg, rgba(212, 175, 55, 0.35), rgba(212, 175, 55, 0.15));
+    background: linear-gradient(90deg, rgba(212, 175, 55, 0.38), rgba(212, 175, 55, 0.16));
     border-color: var(--gold-bright);
     color: #fff;
-    box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.32);
   }
 
   .ladder-step.passed {
     color: #34d399;
-    opacity: 0.75;
+    opacity: 0.8;
   }
 
   /* Modals (Lifelines & End Screen) */
@@ -602,7 +641,7 @@
 
   .modal-box {
     width: 100%;
-    max-width: 400px;
+    max-width: 420px;
     background: linear-gradient(165deg, #151c45, #080b1f);
     border: 2px solid var(--gold-mid);
     border-radius: 20px;
@@ -666,26 +705,47 @@
     line-height: 1.5;
   }
 
-  @media (max-width: 760px) {
+  /* Responsive Tablets & Phones */
+  @media (max-width: 860px) {
     #game-screen {
       grid-template-columns: 1fr;
+      gap: 12px;
     }
     .ladder-panel {
       order: 2;
+      padding: 10px;
     }
     .ladder-list {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 4px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+    .ladder-step {
+      padding: 5px 7px;
+      font-size: 0.72rem;
     }
   }
 
-  @media (max-width: 520px) {
+  @media (max-width: 540px) {
     .options-grid {
       grid-template-columns: 1fr;
+      gap: 9px;
     }
-    .stage-hud {
-      justify-content: center;
+    .question-panel {
+      padding: 16px 14px;
+    }
+    .lifelines-bar {
+      gap: 8px;
+    }
+    .lifeline-btn {
+      padding: 10px 6px;
+      min-height: 46px;
+      font-size: 0.8rem;
+      gap: 4px;
+    }
+    .opt-btn {
+      padding: 13px 14px;
+      min-height: 50px;
     }
   }
 </style>
@@ -713,7 +773,7 @@
     <div class="hero-title-ml">നിങ്ങൾക്കും ആകാം</div>
     <div class="hero-title-en">Adholokeshvaran</div>
     <p class="hero-desc">
-      ഹോട്ട് സീറ്റിലേക്ക് സ്വാഗതം! ക്ലാസ്സിലെ 10 റാൻഡം ചോദ്യങ്ങൾക്ക് ശരിയായ ഉത്തരം നൽകി സ്വന്തമാക്കൂ <strong>₹1 കോടി</strong>!
+      ഹോട്ട് സീറ്റിലേക്ക് സ്വാഗതം! ക്ലാസ്സിലെ 15 റാൻഡം ചോദ്യങ്ങൾക്ക് ശരിയായ ഉത്തരം നൽകി സ്വന്തമാക്കൂ <strong>₹1 കോടി</strong>!
     </p>
 
     <div class="name-box">
@@ -729,17 +789,19 @@
     <div class="main-stage">
       <!-- HUD -->
       <div class="stage-hud">
-        <div class="contestant-info">
-          <div class="contestant-name" id="hud-name">Contestant</div>
-          <div class="prize-now" id="hud-prize">Won: ₹0</div>
-        </div>
+        <div class="hud-top-row">
+          <div class="contestant-info">
+            <div class="contestant-name" id="hud-name">Contestant</div>
+            <div class="prize-now" id="hud-prize">Won: ₹0</div>
+          </div>
 
-        <div class="timer-circle" id="timer-display">45</div>
+          <div class="timer-circle" id="timer-display">45</div>
+        </div>
 
         <div class="lifelines-bar">
           <button class="lifeline-btn" id="ll-5050" onclick="use5050()">⚡ 50:50</button>
           <button class="lifeline-btn" id="ll-poll" onclick="useAudiencePoll()">📊 Poll</button>
-          <button class="lifeline-btn" id="ll-ask" onclick="useAskSomeone()">📞 Ask Someone</button>
+          <button class="lifeline-btn" id="ll-ask" onclick="useAskSomeone()">📞 Ask</button>
         </div>
       </div>
 
@@ -751,7 +813,7 @@
 
       <!-- Question Panel -->
       <div class="question-panel">
-        <div class="q-meta" id="q-meta">QUESTION 1 OF 10 • ₹10,000</div>
+        <div class="q-meta" id="q-meta">QUESTION 1 OF 15 • ₹1,000</div>
         <div class="q-text" id="q-text">Loading...</div>
       </div>
 
@@ -766,9 +828,9 @@
       </div>
     </div>
 
-    <!-- 10-Level Prize Ladder -->
+    <!-- 15-Level Prize Ladder -->
     <div class="ladder-panel">
-      <div class="ladder-title">💰 Prize Ladder</div>
+      <div class="ladder-title">💰 Prize Ladder (15 Qs)</div>
       <div class="ladder-list" id="ladder-list"></div>
     </div>
   </div>
@@ -790,7 +852,7 @@
     <div style="font-size:1.35rem; font-weight:800; color:var(--gold-bright);" id="end-title">Game Over!</div>
     <div style="font-size:1.6rem; font-weight:900; color:#fff; margin:8px 0;" id="end-prize">₹0</div>
     <div class="friend-quote" id="end-msg"></div>
-    <button class="btn-gold" onclick="startGame()" style="margin-bottom:8px;">Play Again (New 10 Questions)</button>
+    <button class="btn-gold" onclick="startGame()" style="margin-bottom:8px;">Play Again (New 15 Questions)</button>
     <button class="btn-ghost" style="width:100%; padding:10px;" onclick="backToIntro()">Change Player Name</button>
   </div>
 </div>
@@ -899,7 +961,7 @@
     }
   }
 
-  // --- 24-QUESTION BANK ---
+  // --- 29-QUESTION BANK ---
   const QUESTION_BANK = [
     { q: "'First of all' എന്ന ഈ ഡയലോഗ് ക്ലാസ്സിലെ ആരാണ് കൂടുതൽ പറയാറുള്ളത്?", options: ["Toms", "Ekatha", "Sadikha", "Simon sir"], ans: "Toms" },
     { q: "ക്ലാസ്സിലെ കോഴി എന്ന വിളിപ്പേര് ഉള്ളത് ആർക്കാണ്?", options: ["Aswini", "Midhilaj", "Abin", "Sanal"], ans: "Sanal" },
@@ -922,9 +984,15 @@
     { q: "Two side 74 കിലോ മീറ്റർ താണ്ടി കോളേജ് എത്തണത് ആരാണ്?", options: ["Toms", "Noel", "Ekatha", "Anto"], ans: "Anto" },
     { q: "പെൺകുട്ടികൾ കൈ പിടിച്ചാൽ 1മീറ്റർ ഡിസ്റ്റൻസ് ഇട്ട് നടക്കണത് ആര്?", options: ["Sanal", "Toms", "Joe", "Jerin"], ans: "Jerin" },
     { q: "സ്വന്തമായി boat വരെ ഉള്ളത് ആർക്ക്?", options: ["Anuja", "Anto", "Antony", "Sephiya"], ans: "Sephiya" },
-    { q: "ക്ലാസ്സിലെ സുന്ദരിയായ പെൺകുട്ടികൾ ആരൊക്കെ?", options: ["എല്ലാവരും", "ആരുമില്ല", "കുറച്ചുപേർ", "ഒന്ന് രണ്ട് എണ്ണം"], ans: "ആരുമില്ല" },
-    { q: "ക്ലാസ്സിലെ സുന്ദരന്മാരായ ആൺകുട്ടികൾ ആരൊക്കെ?", options: ["എല്ലാവരും", "ആരുമില്ല", "കുറച്ചുപേർ", "ഒന്ന് രണ്ട് എണ്ണം"], ans: "ആരുമില്ല" },
-    { q: "ആനയെ പറഞ്ഞാൽ വിഷമിക്കുന്നത് ആര്?", options: ["Anakha", "Anuja", "Amrutha", "Sandra"], ans: "Anakha" }
+    { q: "ക്ലാസ്സിലെ സുന്ദരിയായ പെൺകുട്ടികൾ ആരൊക്കെ?", options: ["എല്ലാവരും", "ആരുമില്ല", "കുറച്ചുപേർ", "ഒന്ന് രണ്ട് എണ്ണം"], ans: "ആരുമില്ല", pairId: "beauty_pair" },
+    { q: "ക്ലാസ്സിലെ സുന്ദരന്മാരായ ആൺകുട്ടികൾ ആരൊക്കെ?", options: ["എല്ലാവരും", "ആരുമില്ല", "കുറച്ചുപേർ", "ഒന്ന് രണ്ട് എണ്ണം"], ans: "ആരുമില്ല", pairId: "beauty_pair" },
+    { q: "ആനയെ പറഞ്ഞാൽ വിഷമിക്കുന്നത് ആര്?", options: ["Anakha", "Anuja", "Amrutha", "Sandra"], ans: "Anakha" },
+    // Newly Added 5 Questions
+    { q: "Viva നടക്കുമ്പോൾ ഏറ്റവും അവസാനം കയറണ roll number ഏത്?", options: ["Roll number 8 (Anuja)", "Roll number 30 (Toms)", "Roll number 28 (Sivananda)", "Roll number 1 (Abin)"], ans: "Roll number 1 (Abin)" },
+    { q: "പ്രിയദർശനി പോവാത്ത ക്ലാസ്സിലെ പെൺകുട്ടി ആര്?", options: ["Amrutha Sunil", "Aswathy", "Sreelakshmi", "Induja"], ans: "Aswathy" },
+    { q: "HOD ക്ലാസ്സിൽ ഇടയ്ക്കിടെ പറയണ book ഏത്?", options: ["P D മേസ്തിരി", "P D മിക്സ്ചർ", "P D മിസ്റ്റർ", "P D മിസ്ര"], ans: "P D മിസ്ര" },
+    { q: "വീട് ദൂരെ ആണെന്ന കാരണം പറഞ്ഞു സ്ഥിരം late ആയി വരണത് ആര്?", options: ["Sanal", "Ekatha", "Sadhika", "Toms"], ans: "Toms" },
+    { q: "Licence ഇല്ലാണ്ട് HOD ആയി കുമളി പോയത് ആര്?", options: ["Joe", "Toms", "Midhilaj", "Anto"], ans: "Anto" }
   ];
 
   // Random classmate pool for "Ask Someone" lifeline
@@ -934,11 +1002,13 @@
     "Sandra", "Aswathy", "Alvin", "Anakha", "Bijoy", "Induja", "Jerin", "Josmy"
   ];
 
+  const TOTAL_QUESTIONS = 15;
   const PRIZES = [
-    "₹10,000", "₹25,000", "₹50,000", "₹1,00,000", "₹3,20,000",
+    "₹1,000", "₹2,000", "₹3,000", "₹5,000", "₹10,000",
+    "₹20,000", "₹40,000", "₹80,000", "₹1,60,000", "₹3,20,000",
     "₹6,40,000", "₹12,50,000", "₹25,00,000", "₹50,00,000", "₹1 കോടി"
   ];
-  const MILESTONES = [2, 5, 9]; // Q3 (₹50,000), Q6 (₹6,40,000), Q10 (₹1 കോടി)
+  const MILESTONES = [4, 9, 14]; // Q5 (₹10,000), Q10 (₹3,20,000), Q15 (₹1 കോടി)
 
   const HOST_LOCK_LINES = [
     "ഉറപ്പാണോ? കമ്പ്യൂട്ടർ ജീ, ലോക്ക് ചെയ്യട്ടെ?",
@@ -976,6 +1046,49 @@
     return a;
   }
 
+  function buildSessionQuestions() {
+    const pairQuestions = QUESTION_BANK.filter(item => item.pairId === 'beauty_pair');
+    const otherQuestions = shuffle(QUESTION_BANK.filter(item => item.pairId !== 'beauty_pair'));
+
+    // Pick 15 random questions initially
+    const initialPick = shuffle(QUESTION_BANK).slice(0, TOTAL_QUESTIONS);
+    const hasPair = initialPick.some(item => item.pairId === 'beauty_pair');
+
+    let finalList = [];
+    if (hasPair) {
+      // If either of the paired questions is selected, include BOTH together consecutively
+      const nonPairPicked = initialPick.filter(item => item.pairId !== 'beauty_pair');
+      while (nonPairPicked.length < TOTAL_QUESTIONS - 2) {
+        const nextExtra = otherQuestions.find(q => !nonPairPicked.includes(q));
+        if (nextExtra) nonPairPicked.push(nextExtra);
+        else break;
+      }
+      const base = shuffle(nonPairPicked).slice(0, TOTAL_QUESTIONS - 2);
+      const orderedPair = shuffle(pairQuestions); // Randomize which of the two comes first
+      const insertAt = Math.floor(Math.random() * (base.length + 1));
+      finalList = [
+        ...base.slice(0, insertAt),
+        ...orderedPair,
+        ...base.slice(insertAt)
+      ];
+    } else {
+      finalList = initialPick;
+    }
+
+    return finalList.map(item => {
+      let opts = [...item.options];
+      if (opts.length > 4) {
+        const distractors = shuffle(opts.filter(o => o !== item.ans)).slice(0, 3);
+        opts = [item.ans, ...distractors];
+      }
+      return {
+        q: item.q,
+        options: shuffle(opts),
+        ans: item.ans
+      };
+    });
+  }
+
   function backToIntro() {
     clearInterval(timerInterval);
     closeModal('end-modal');
@@ -992,22 +1105,7 @@
     closeModal('end-modal');
     closeModal('lifeline-modal');
 
-    // Randomly pick 10 unique questions with randomized options
-    const picked = shuffle(QUESTION_BANK).slice(0, 10);
-    sessionQuestions = picked.map(item => {
-      let opts = [...item.options];
-      // If a question has >4 options (like Q16), keep correct answer + 3 random distractors
-      if (opts.length > 4) {
-        const distractors = shuffle(opts.filter(o => o !== item.ans)).slice(0, 3);
-        opts = [item.ans, ...distractors];
-      }
-      return {
-        q: item.q,
-        options: shuffle(opts),
-        ans: item.ans
-      };
-    });
-
+    sessionQuestions = buildSessionQuestions();
     currentIdx = 0;
     used5050 = false;
     usedPoll = false;
@@ -1034,7 +1132,8 @@
 
     document.getElementById('hud-prize').textContent =
       currentIdx === 0 ? 'Won: ₹0' : `Won: ${PRIZES[currentIdx - 1]}`;
-    document.getElementById('q-meta').textContent = `QUESTION ${currentIdx + 1} OF 10 • ${PRIZES[currentIdx]}`;
+    document.getElementById('q-meta').textContent =
+      `QUESTION ${currentIdx + 1} OF ${TOTAL_QUESTIONS} • ${PRIZES[currentIdx]}`;
     document.getElementById('q-text').textContent = qObj.q;
 
     const hostIntro = currentIdx === 0
@@ -1067,8 +1166,8 @@
     const timerEl = document.getElementById('timer-display');
     timerEl.classList.remove('danger');
 
-    // First 6 questions: 45s timer; Final 4 questions: No timer (∞)
-    if (currentIdx >= 6) {
+    // First 10 questions: 45s timer; Final 5 questions: No timer (∞)
+    if (currentIdx >= 10) {
       timerEl.textContent = '∞';
       return;
     }
@@ -1133,7 +1232,7 @@
         document.getElementById(`opt-${selectedOptIdx}`).classList.remove('selected');
         document.getElementById(`opt-${selectedOptIdx}`).classList.add('correct');
 
-        if (currentIdx === 9) {
+        if (currentIdx === TOTAL_QUESTIONS - 1) {
           document.getElementById('host-text').textContent = `🎉 അഭിനന്ദനങ്ങൾ ${playerName}! നിങ്ങളാണ് പുതിയ അധോലോകേശ്വരൻ! ₹1 കോടി സ്വന്തമാക്കി!`;
           setTimeout(() => endGame(true, false), 1500);
         } else {
@@ -1167,15 +1266,15 @@
   }
 
   function getSafePrize() {
-    if (currentIdx > 5) return PRIZES[5]; // ₹6,40,000
-    if (currentIdx > 2) return PRIZES[2]; // ₹50,000
+    if (currentIdx > 9) return PRIZES[9]; // ₹3,20,000
+    if (currentIdx > 4) return PRIZES[4]; // ₹10,000
     return "₹0";
   }
 
   function endGame(wonAll, timeUp) {
     if (wonAll) {
       showEndModal("👑", "ADHOLOKESHVARAN!", "₹1 കോടി",
-        `അഭിനന്ദനങ്ങൾ ${playerName}! ക്ലാസ്സിലെ 10 ചോദ്യങ്ങൾക്കും കൃത്യമായി ഉത്തരം നൽകി നിങ്ങൾ MAC അധോലോകത്തിന്റെ പുതിയ കോടീശ്വരനായിരിക്കുന്നു! 🔥`);
+        `അഭിനന്ദനങ്ങൾ ${playerName}! ക്ലാസ്സിലെ 15 ചോദ്യങ്ങൾക്കും കൃത്യമായി ഉത്തരം നൽകി നിങ്ങൾ MAC അധോലോകത്തിന്റെ പുതിയ കോടീശ്വരനായിരിക്കുന്നു! 🔥`);
     } else {
       const safe = getSafePrize();
       const reason = timeUp ? "സമയം കഴിഞ്ഞു പോയി!" : "ഉത്തരം തെറ്റിപ്പോയി!";
@@ -1229,8 +1328,7 @@
     const correctIdx = currentOptions.indexOf(qObj.ans);
     const labels = ['A', 'B', 'C', 'D'];
 
-    // Generate realistic percentages favoring the correct answer
-    const correctPct = Math.floor(Math.random() * 25) + 52; // 52% - 76%
+    const correctPct = Math.floor(Math.random() * 25) + 52;
     let remaining = 100 - correctPct;
     const pcts = [0, 0, 0, 0];
     pcts[correctIdx] = correctPct;
@@ -1271,10 +1369,7 @@
     const correctIdx = currentOptions.indexOf(qObj.ans);
     const labels = ['A', 'B', 'C', 'D'];
 
-    // Pick a random classmate from the class list
     const caller = CLASSMATES[Math.floor(Math.random() * CLASSMATES.length)];
-
-    // 85% chance friend gives the right answer, 15% chance playful doubt
     const confident = Math.random() < 0.85;
     const guessText = confident ? `${labels[correctIdx]} (${qObj.ans})` : `${labels[(correctIdx + 1) % 4]} (${currentOptions[(correctIdx + 1) % 4]})`;
 
