@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>നിങ്ങൾക്കും ആകാം Adholokeshvaran - MAC Adholokam</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Noto+Sans+Malayalam:wght@500;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #050714;
+    --bg-indigo: #0d1333;
+    --panel-bg: rgba(13, 18, 44, 0.92);
+    --gold-bright: #ffe484;
+    --gold-mid: #d4af37;
+    --gold-deep: #8c6211;
+    --amber-lock: #f59e0b;
+    --emerald-win: #10b981;
+    --crimson-loss: #ef4444;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100dvh;
+    background-color: var(--bg-deep);
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.22), transparent 50%),
+      radial-gradient(circle at 15% 85%, rgba(56, 189, 248, 0.14), transparent 45%),
+      radial-gradient(circle at 85% 85%, rgba(168, 85, 247, 0.15), transparent 45%),
+      linear-gradient(180deg, #070a1c 0%, #04050d 100%);
+    color: var(--text-main);
+    font-family: 'Poppins', 'Noto Sans Malayalam', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 1100px;
+    min-height: calc(100dvh - 26px);
+    margin: auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  body.cinema-mode {
+    padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  }
+
+  body.cinema-mode .app-shell {
+    max-width: 1220px;
+    min-height: calc(100dvh - 20px);
+  }
+
+  /* Top Bar */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .brand-wrap {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .brand-title {
+    font-size: clamp(0.95rem, 2.8vw, 1.35rem);
+    font-weight: 800;
+    background: linear-gradient(180deg, #fff6c2 0%, #f2c44d 50%, #a36d12 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.45));
+    line-height: 1.25;
+  }
+
+  .brand-sub {
+    font-size: 0.68rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+    opacity: 0.85;
+  }
+
+  .top-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .btn-ghost {
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    color: var(--gold-bright);
+    padding: 7px 11px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .btn-ghost:hover {
+    background: rgba(212, 175, 55, 0.25);
+  }
+
+  /* INTRO / START SCREEN */
+  #intro-screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(circle at 50% 20%, rgba(212, 175, 55, 0.14), transparent 60%), var(--panel-bg);
+    border: 1.5px solid rgba(212, 175, 55, 0.45);
+    border-radius: 20px;
+    padding: 28px 20px;
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.85);
+  }
+
+  .presenter-badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 99px;
+    border: 1px solid rgba(212, 175, 55, 0.65);
+    background: rgba(212, 175, 55, 0.12);
+    color: var(--gold-bright);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .hero-emblem {
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    border: 2.5px solid var(--gold-mid);
+    background: radial-gradient(circle, #1c2559 0%, #070a1c 75%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    margin-bottom: 14px;
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+    animation: glowPulse 2.4s infinite ease-in-out;
+  }
+
+  @keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.35); transform: scale(1); }
+    50% { box-shadow: 0 0 38px rgba(255, 228, 132, 0.65); transform: scale(1.04); }
+  }
+
+  .hero-title-ml {
+    font-family: 'Noto Sans Malayalam', sans-serif;
+    font-size: clamp(1.35rem, 4.5vw, 2.15rem);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.3;
+  }
+
+  .hero-title-en {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.45rem, 5vw, 2.35rem);
+    font-weight: 900;
+    background: linear-gradient(180deg, #fff8cc 0%, #f5c242 45%, #b86b11 90%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.55));
+    margin-bottom: 10px;
+  }
+
+  .hero-desc {
+    max-width: 500px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    line-height: 1.55;
+  }
+
+  .name-box {
+    width: 100%;
+    max-width: 360px;
+    margin-bottom: 16px;
+  }
+
+  .name-box label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--gold-bright);
+    font-weight: 600;
+    margin-bottom: 6px;
+    text-align: left;
+  }
+
+  .name-box input {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(212, 175, 55, 0.55);
+    background: rgba(5, 7, 20, 0.85);
+    color: #fff;
+    font-family: inherit;
+    font-size: 1rem;
+    outline: none;
+    text-align: center;
+  }
+
+  .name-box input:focus {
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 16px rgba(212, 175, 55, 0.35);
+  }
+
+  .btn-gold {
+    width: 100%;
+    max-width: 360px;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #b8860b, #ffe07d, #c9931c);
+    color: #070a1c;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+    transition: transform 0.15s;
+  }
+
+  .btn-gold:active {
+    transform: scale(0.98);
+  }
+
+  /* GAME LAYOUT */
+  #game-screen {
+    display: none;
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .main-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    justify-content: space-between;
+    min-width: 0;
+  }
+
+  /* Top Info Row: Contestant & Timer */
+  .stage-hud {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--panel-bg);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+
+  .hud-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .contestant-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .contestant-name {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .prize-now {
+    font-size: 0.82rem;
+    color: #cbd5e1;
+  }
+
+  /* Timer Ring */
+  .timer-circle {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: 3px solid var(--gold-mid);
+    background: #070a1c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--gold-bright);
+    box-shadow: 0 0 14px rgba(212, 175, 55, 0.35);
+    flex-shrink: 0;
+  }
+
+  .timer-circle.danger {
+    border-color: var(--crimson-loss);
+    color: #fca5a5;
+    animation: shakePulse 0.5s infinite;
+  }
+
+  @keyframes shakePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+
+  /* Accessible Full-Width Lifelines Bar */
+  .lifelines-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    width: 100%;
+  }
+
+  .lifeline-btn {
+    background: linear-gradient(145deg, #1b265c, #0c1230);
+    border: 1.5px solid var(--gold-mid);
+    color: var(--gold-bright);
+    border-radius: 12px;
+    padding: 11px 10px;
+    min-height: 46px;
+    font-family: inherit;
+    font-size: clamp(0.82rem, 2.2vw, 0.94rem);
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    white-space: nowrap;
+  }
+
+  .lifeline-btn:hover:not(:disabled) {
+    background: rgba(212, 175, 55, 0.24);
+    border-color: var(--gold-bright);
+    transform: translateY(-2px);
+  }
+
+  .lifeline-btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .lifeline-btn:disabled {
+    opacity: 0.32;
+    text-decoration: line-through;
+    cursor: not-allowed;
+    border-color: #475569;
+    box-shadow: none;
+  }
+
+  /* Host Speech Box */
+  .host-box {
+    background: #ffffff;
+    color: #0f172a;
+    border-left: 6px solid var(--gold-mid);
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-size: clamp(0.84rem, 2.2vw, 0.94rem);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  }
+
+  .host-avatar {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  /* Question Card */
+  .question-panel {
+    background: linear-gradient(160deg, #131b47 0%, #090d24 100%);
+    border: 2px solid var(--gold-mid);
+    border-radius: 18px;
+    padding: 20px 18px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7), inset 0 0 22px rgba(212, 175, 55, 0.12);
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .q-meta {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+    background: rgba(212, 175, 55, 0.16);
+    padding: 5px 14px;
+    border-radius: 99px;
+    margin-bottom: 12px;
+  }
+
+  .q-text {
+    font-family: 'Noto Sans Malayalam', 'Poppins', sans-serif;
+    font-size: clamp(1.05rem, 2.8vw, 1.38rem);
+    font-weight: 700;
+    line-height: 1.5;
+    color: #fff;
+  }
+
+  /* Options Grid */
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .opt-btn {
+    background: linear-gradient(145deg, #11183d, #090d24);
+    border: 1.5px solid rgba(212, 175, 55, 0.55);
+    border-radius: 14px;
+    padding: 14px 16px;
+    min-height: 54px;
+    color: #fff;
+    font-family: 'Poppins', 'Noto Sans Malayalam', sans-serif;
+    font-size: clamp(0.9rem, 2.3vw, 1.04rem);
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--gold-bright);
+    background: linear-gradient(145deg, #1c2761, #11183d);
+    transform: translateY(-2px);
+  }
+
+  .opt-label {
+    color: var(--gold-bright);
+    font-weight: 800;
+    font-size: 0.96rem;
+    flex-shrink: 0;
+  }
+
+  .opt-btn.selected {
+    background: linear-gradient(135deg, #b45309, #f59e0b);
+    border-color: #fde68a;
+    color: #050714;
+    box-shadow: 0 0 22px rgba(245, 158, 11, 0.55);
+  }
+
+  .opt-btn.selected .opt-label {
+    color: #050714;
+  }
+
+  .opt-btn.correct {
+    background: linear-gradient(135deg, #059669, #10b981);
+    border-color: #a7f3d0;
+    color: #fff;
+    box-shadow: 0 0 26px rgba(16, 185, 129, 0.65);
+  }
+
+  .opt-btn.correct .opt-label {
+    color: #fff;
+  }
+
+  .opt-btn.wrong {
+    background: linear-gradient(135deg, #b91c1c, #ef4444);
+    border-color: #fecaca;
+    color: #fff;
+    box-shadow: 0 0 24px rgba(239, 68, 68, 0.6);
+  }
+
+  .opt-btn.wrong .opt-label {
+    color: #fff;
+  }
+
+  .opt-btn.hidden-5050 {
+    opacity: 0.15;
+    pointer-events: none;
+  }
+
+  /* Action Bar (Lock / Next / Quit) */
+  .action-bar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .btn-lock {
+    flex: 1;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #d97706, #fbbf24);
+    color: #070a1c;
+    font-weight: 800;
+    font-size: 0.96rem;
+    cursor: pointer;
+    display: none;
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.45);
+  }
+
+  .btn-next {
+    flex: 1;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #059669, #34d399);
+    color: #050714;
+    font-weight: 800;
+    font-size: 0.96rem;
+    cursor: pointer;
+    display: none;
+  }
+
+  .btn-quit {
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: rgba(239, 68, 68, 0.14);
+    border: 1px solid rgba(239, 68, 68, 0.55);
+    color: #fca5a5;
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+  }
+
+  /* Prize Ladder Sidebar */
+  .ladder-panel {
+    background: var(--panel-bg);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 16px;
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .ladder-title {
+    text-align: center;
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--gold-bright);
+    margin-bottom: 8px;
+  }
+
+  .ladder-list {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 3px;
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  .ladder-step {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 7px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    border: 1px solid transparent;
+  }
+
+  .ladder-step.milestone {
+    color: var(--gold-bright);
+    font-weight: 800;
+    background: rgba(212, 175, 55, 0.08);
+  }
+
+  .ladder-step.current {
+    background: linear-gradient(90deg, rgba(212, 175, 55, 0.38), rgba(212, 175, 55, 0.16));
+    border-color: var(--gold-bright);
+    color: #fff;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.32);
+  }
+
+  .ladder-step.passed {
+    color: #34d399;
+    opacity: 0.8;
+  }
+
+  /* Modals (Lifelines & End Screen) */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(4, 5, 13, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-box {
+    width: 100%;
+    max-width: 420px;
+    background: linear-gradient(165deg, #151c45, #080b1f);
+    border: 2px solid var(--gold-mid);
+    border-radius: 20px;
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+    animation: popIn 0.3s ease;
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .poll-bars {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    height: 150px;
+    margin: 18px 0;
+    padding: 0 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .poll-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 48px;
+  }
+
+  .poll-pct {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+    margin-bottom: 4px;
+  }
+
+  .poll-fill {
+    width: 32px;
+    background: linear-gradient(180deg, #ffe484, #d4af37);
+    border-radius: 6px 6px 0 0;
+    transition: height 0.6s ease;
+  }
+
+  .poll-lbl {
+    margin-top: 6px;
+    font-weight: 800;
+    font-size: 0.85rem;
+  }
+
+  .friend-quote {
+    background: #fff;
+    color: #0f172a;
+    border-left: 5px solid var(--gold-mid);
+    border-radius: 10px;
+    padding: 12px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    margin: 14px 0 18px;
+    line-height: 1.5;
+  }
+
+  /* Responsive Tablets & Phones */
+  @media (max-width: 860px) {
+    #game-screen {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .ladder-panel {
+      order: 2;
+      padding: 10px;
+    }
+    .ladder-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+    .ladder-step {
+      padding: 5px 7px;
+      font-size: 0.72rem;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .options-grid {
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+    .question-panel {
+      padding: 16px 14px;
+    }
+    .lifelines-bar {
+      gap: 8px;
+    }
+    .lifeline-btn {
+      padding: 10px 6px;
+      min-height: 46px;
+      font-size: 0.8rem;
+      gap: 4px;
+    }
+    .opt-btn {
+      padding: 13px 14px;
+      min-height: 50px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Header -->
+  <div class="top-bar">
+    <div class="brand-wrap">
+      <div class="brand-title">നിങ്ങൾക്കും ആകാം Adholokeshvaran</div>
+      <div class="brand-sub">Presented by MAC Adholokam</div>
+    </div>
+    <div class="top-actions">
+      <button class="btn-ghost" id="fs-btn" onclick="toggleFullScreen()">⛶ Full</button>
+      <button class="btn-ghost" id="mute-btn" onclick="toggleMute()">🔊</button>
+      <button class="btn-ghost" onclick="backToIntro()">Menu</button>
+    </div>
+  </div>
+
+  <!-- Intro Screen -->
+  <div id="intro-screen">
+    <div class="presenter-badge">Presented by MAC Adholokam</div>
+    <div class="hero-emblem">👑</div>
+    <div class="hero-title-ml">നിങ്ങൾക്കും ആകാം</div>
+    <div class="hero-title-en">Adholokeshvaran</div>
+    <p class="hero-desc">
+      ഹോട്ട് സീറ്റിലേക്ക് സ്വാഗതം! ക്ലാസ്സിലെ 15 റാൻഡം ചോദ്യങ്ങൾക്ക് ശരിയായ ഉത്തരം നൽകി സ്വന്തമാക്കൂ <strong>₹1 കോടി</strong>!
+    </p>
+
+    <div class="name-box">
+      <label for="player-name-input">Enter Contestant Name (നിങ്ങളുടെ പേര്):</label>
+      <input type="text" id="player-name-input" placeholder="Your Name..." maxlength="24">
+    </div>
+
+    <button class="btn-gold" onclick="startGame()">Take the Hot Seat 🔥</button>
+  </div>
+
+  <!-- Main Game Screen -->
+  <div id="game-screen">
+    <div class="main-stage">
+      <!-- HUD -->
+      <div class="stage-hud">
+        <div class="hud-top-row">
+          <div class="contestant-info">
+            <div class="contestant-name" id="hud-name">Contestant</div>
+            <div class="prize-now" id="hud-prize">Won: ₹0</div>
+          </div>
+
+          <div class="timer-circle" id="timer-display">45</div>
+        </div>
+
+        <div class="lifelines-bar">
+          <button class="lifeline-btn" id="ll-5050" onclick="use5050()">⚡ 50:50</button>
+          <button class="lifeline-btn" id="ll-poll" onclick="useAudiencePoll()">📊 Poll</button>
+          <button class="lifeline-btn" id="ll-ask" onclick="useAskSomeone()">📞 Ask</button>
+        </div>
+      </div>
+
+      <!-- Host Dialogue -->
+      <div class="host-box">
+        <div class="host-avatar">🎙️</div>
+        <div id="host-text">നമസ്കാരം! ഹോട്ട് സീറ്റിലേക്ക് സ്വാഗതം. ഇതാ നിങ്ങളുടെ ആദ്യ ചോദ്യം!</div>
+      </div>
+
+      <!-- Question Panel -->
+      <div class="question-panel">
+        <div class="q-meta" id="q-meta">QUESTION 1 OF 15 • ₹1,000</div>
+        <div class="q-text" id="q-text">Loading...</div>
+      </div>
+
+      <!-- 4 Shuffled Options -->
+      <div class="options-grid" id="options-grid"></div>
+
+      <!-- Action Controls -->
+      <div class="action-bar">
+        <button class="btn-lock" id="btn-lock" onclick="lockAnswer()">🔒 ലോക്ക് ചെയ്യാം (Lock Answer)</button>
+        <button class="btn-next" id="btn-next" onclick="nextQuestion()">അടുത്ത ചോദ്യം (Next) →</button>
+        <button class="btn-quit" id="btn-quit" onclick="quitGame()">Quit</button>
+      </div>
+    </div>
+
+    <!-- 15-Level Prize Ladder -->
+    <div class="ladder-panel">
+      <div class="ladder-title">💰 Prize Ladder (15 Qs)</div>
+      <div class="ladder-list" id="ladder-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Lifeline Modal -->
+<div class="modal-overlay" id="lifeline-modal">
+  <div class="modal-box">
+    <div style="font-size:1.2rem; font-weight:800; color:var(--gold-bright);" id="ll-modal-title">Lifeline</div>
+    <div id="ll-modal-body"></div>
+    <button class="btn-gold" onclick="closeModal('lifeline-modal')">Back to Question</button>
+  </div>
+</div>
+
+<!-- End Game Modal -->
+<div class="modal-overlay" id="end-modal">
+  <div class="modal-box">
+    <div style="font-size:3rem; margin-bottom:6px;" id="end-emoji">🏆</div>
+    <div style="font-size:1.35rem; font-weight:800; color:var(--gold-bright);" id="end-title">Game Over!</div>
+    <div style="font-size:1.6rem; font-weight:900; color:#fff; margin:8px 0;" id="end-prize">₹0</div>
+    <div class="friend-quote" id="end-msg"></div>
+    <button class="btn-gold" onclick="startGame()" style="margin-bottom:8px;">Play Again (New 15 Questions)</button>
+    <button class="btn-ghost" style="width:100%; padding:10px;" onclick="backToIntro()">Change Player Name</button>
+  </div>
+</div>
+
+<script>
+  // --- FULL SCREEN (Android, Desktop & iPhone Cinema Fallback) ---
+  function toggleFullScreen() {
+    const docEl = document.documentElement;
+    const isNativeFs = document.fullscreenElement || document.webkitFullscreenElement;
+    const fsBtn = document.getElementById('fs-btn');
+
+    if (isNativeFs) {
+      if (document.exitFullscreen) document.exitFullscreen();
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      document.body.classList.remove('cinema-mode');
+      fsBtn.textContent = '⛶ Full';
+      return;
+    }
+
+    const reqFs = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
+    if (reqFs) {
+      try {
+        const p = reqFs.call(docEl);
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            document.body.classList.add('cinema-mode');
+            fsBtn.textContent = '✕ Exit';
+          }).catch(toggleCinemaFallback);
+        } else {
+          document.body.classList.add('cinema-mode');
+          fsBtn.textContent = '✕ Exit';
+        }
+      } catch (e) {
+        toggleCinemaFallback();
+      }
+    } else {
+      toggleCinemaFallback();
+    }
+  }
+
+  function toggleCinemaFallback() {
+    const active = document.body.classList.toggle('cinema-mode');
+    document.getElementById('fs-btn').textContent = active ? '✕ Exit' : '⛶ Full';
+  }
+
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement) {
+      document.body.classList.remove('cinema-mode');
+      document.getElementById('fs-btn').textContent = '⛶ Full';
+    }
+  });
+
+  // --- SOUND ENGINE ---
+  let audioCtx = null;
+  let muted = false;
+
+  function initAudio() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+
+  function toggleMute() {
+    muted = !muted;
+    document.getElementById('mute-btn').textContent = muted ? '🔇' : '🔊';
+  }
+
+  function playSfx(type) {
+    if (muted) return;
+    initAudio();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    if (type === 'select') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(520, now);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
+      osc.start(now); osc.stop(now + 0.12);
+    } else if (type === 'lock') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(300, now);
+      osc.frequency.exponentialRampToValueAtTime(480, now + 0.25);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
+      osc.start(now); osc.stop(now + 0.28);
+    } else if (type === 'correct') {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.connect(g); g.connect(audioCtx.destination);
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(f, now + i * 0.09);
+        g.gain.setValueAtTime(0.18, now + i * 0.09);
+        g.gain.exponentialRampToValueAtTime(0.01, now + i * 0.09 + 0.3);
+        o.start(now + i * 0.09); o.stop(now + i * 0.09 + 0.3);
+      });
+    } else if (type === 'wrong') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(240, now);
+      osc.frequency.linearRampToValueAtTime(110, now + 0.55);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.58);
+      osc.start(now); osc.stop(now + 0.58);
+    }
+  }
+
+  // --- 29-QUESTION BANK ---
+  const QUESTION_BANK = [
+    { q: "'First of all' എന്ന ഈ ഡയലോഗ് ക്ലാസ്സിലെ ആരാണ് കൂടുതൽ പറയാറുള്ളത്?", options: ["Toms", "Ekatha", "Sadikha", "Simon sir"], ans: "Toms" },
+    { q: "ക്ലാസ്സിലെ കോഴി എന്ന വിളിപ്പേര് ഉള്ളത് ആർക്കാണ്?", options: ["Aswini", "Midhilaj", "Abin", "Sanal"], ans: "Sanal" },
+    { q: "ക്ലാസ്സിലെ മണ്ടൻ എന്ന് അറിയപ്പെടുന്നത് ആരാണ്?", options: ["Toms", "Anto", "Abin", "Noel"], ans: "Abin" },
+    { q: "ക്ലാസ്സിലെ സ്വയം പ്രഖ്യാപിത photographer ആരാണ്?", options: ["Anuja", "Amrutha VB", "Joe", "Antony"], ans: "Amrutha VB" },
+    { q: "'Like' എന്ന വാക്ക് presentation സമയത്ത് ഏറ്റവും കൂടുതൽ ഉപയോഗിക്കുന്നത് ആര്?", options: ["Sephiya", "Sandra", "Anuja", "Aswathy"], ans: "Anuja" },
+    { q: "ഓണ പരുപാടി ഒഴിവാക്കി സിനിമ കാണാൻ പോയത് ആര്?", options: ["Antony", "Alvin", "Anakha", "Abin"], ans: "Antony" },
+    { q: "ക്ലാസ്സിലെ കിളിപോയ team ആര്?", options: ["Bijoy", "Alvin", "Abin", "Joe"], ans: "Joe" },
+    { q: "ആൺകുട്ടികളിലെ പെൺകുട്ടി ആര്?", options: ["Anto", "Toms", "Bijoy", "Noel"], ans: "Bijoy" },
+    { q: "ക്ലാസ്സിൽ ജർമൻ തെറി അറിയാവുന്നത് ആർക്ക്?", options: ["Ekatha", "Induja", "Toms", "Jerin"], ans: "Induja" },
+    { q: "ചേട്ടന്റെ കടയിൽ കൂട്ടുകാരെ കയറ്റി മുടിപ്പിക്കുന്നത് ആര്?", options: ["Toms", "Sanal", "Ekatha", "Anuja"], ans: "Ekatha" },
+    { q: "ഷെറിൻ മിസ്സ്‌ ഏറ്റവും കൂടുതൽ പറയണ സ്ഥലം ഇതിൽ ഏത്?", options: ["Eranakulam", "Ankamali", "Poonjar", "Koyambathoor"], ans: "Koyambathoor" },
+    { q: "HOD ക്ക് ക്ലാസ്സ്‌ എടുക്കുമ്പോൾ ഏറ്റവും കൂടുതൽ ഇഷ്ടമുള്ള fruit ഇതിൽ ഏതാണ്?", options: ["Orange", "Thannimathan", "Naranga", "Apple"], ans: "Naranga" },
+    { q: "എന്ത് ഇല്ലെങ്കിൽ ആണ് സൈമൺ സർ ഇറങ്ങി പോവാൻ അവശ്യപ്പെടുന്നത്?", options: ["Chottupathram", "Phone", "ID card", "Half uniform"], ans: "ID card" },
+    { q: "Oldage home തുടങ്ങി പൈസ ഉണ്ടാക്കാൻ help ചെയ്യാൻ സാധ്യത ഉള്ള faculty ഇവരിൽ ആരാണ്?", options: ["Sherin miss", "Aida miss", "Siju sir", "Simon sir"], ans: "Aida miss" },
+    { q: "Departmentil ഏറ്റവും കൂടുതൽ സമയം spent ചെയ്യുന്ന സ്റ്റുഡന്റ് ആരാണ്?", options: ["Abin", "Jerin", "Midhulaj", "Sadhika"], ans: "Sadhika" },
+    { q: "അവധി കിട്ടിയാൽ ആദ്യം hostel വിടുന്നത് ആര്?", options: ["Aswathy", "Josmy", "Anuja", "Sandra", "Amrutha"], ans: "Sandra" },
+    { q: "സ്വന്തമായി തലയിൽ viper ഉള്ളത് ആർക്ക്?", options: ["Josmy", "Anto", "Ekatha", "Aswathy"], ans: "Aswathy" },
+    { q: "മനുഷ്യ സാന്നിധ്യം ഇഷ്ടമല്ലാത്ത ക്ലാസ്സിലെ student ആരാണ്?", options: ["Jerin", "Noel", "Aswathy", "Aswini"], ans: "Noel" },
+    { q: "Two side 74 കിലോ മീറ്റർ താണ്ടി കോളേജ് എത്തണത് ആരാണ്?", options: ["Toms", "Noel", "Ekatha", "Anto"], ans: "Anto" },
+    { q: "പെൺകുട്ടികൾ കൈ പിടിച്ചാൽ 1മീറ്റർ ഡിസ്റ്റൻസ് ഇട്ട് നടക്കണത് ആര്?", options: ["Sanal", "Toms", "Joe", "Jerin"], ans: "Jerin" },
+    { q: "സ്വന്തമായി boat വരെ ഉള്ളത് ആർക്ക്?", options: ["Anuja", "Anto", "Antony", "Sephiya"], ans: "Sephiya" },
+    { q: "ക്ലാസ്സിലെ സുന്ദരിയായ പെൺകുട്ടികൾ ആരൊക്കെ?", options: ["എല്ലാവരും", "ആരുമില്ല", "കുറച്ചുപേർ", "ഒന്ന് രണ്ട് എണ്ണം"], ans: "ആരുമില്ല", pairId: "beauty_pair" },
+    { q: "ക്ലാസ്സിലെ സുന്ദരന്മാരായ ആൺകുട്ടികൾ ആരൊക്കെ?", options: ["എല്ലാവരും", "ആരുമില്ല", "കുറച്ചുപേർ", "ഒന്ന് രണ്ട് എണ്ണം"], ans: "ആരുമില്ല", pairId: "beauty_pair" },
+    { q: "ആനയെ പറഞ്ഞാൽ വിഷമിക്കുന്നത് ആര്?", options: ["Anakha", "Anuja", "Amrutha", "Sandra"], ans: "Anakha" },
+    // Newly Added 5 Questions
+    { q: "Viva നടക്കുമ്പോൾ ഏറ്റവും അവസാനം കയറണ roll number ഏത്?", options: ["Roll number 8 (Anuja)", "Roll number 30 (Toms)", "Roll number 28 (Sivananda)", "Roll number 1 (Abin)"], ans: "Roll number 1 (Abin)" },
+    { q: "പ്രിയദർശനി പോവാത്ത ക്ലാസ്സിലെ പെൺകുട്ടി ആര്?", options: ["Amrutha Sunil", "Aswathy", "Sreelakshmi", "Induja"], ans: "Aswathy" },
+    { q: "HOD ക്ലാസ്സിൽ ഇടയ്ക്കിടെ പറയണ book ഏത്?", options: ["P D മേസ്തിരി", "P D മിക്സ്ചർ", "P D മിസ്റ്റർ", "P D മിസ്ര"], ans: "P D മിസ്ര" },
+    { q: "വീട് ദൂരെ ആണെന്ന കാരണം പറഞ്ഞു സ്ഥിരം late ആയി വരണത് ആര്?", options: ["Sanal", "Ekatha", "Sadhika", "Toms"], ans: "Toms" },
+    { q: "Licence ഇല്ലാണ്ട് HOD ആയി കുമളി പോയത് ആര്?", options: ["Joe", "Toms", "Midhilaj", "Anto"], ans: "Anto" }
+  ];
+
+  // Random classmate pool for "Ask Someone" lifeline
+  const CLASSMATES = [
+    "Toms", "Ekatha", "Sadhika", "Aswini", "Midhilaj", "Abin", "Sanal",
+    "Anto", "Noel", "Anuja", "Amrutha VB", "Joe", "Antony", "Sephiya",
+    "Sandra", "Aswathy", "Alvin", "Anakha", "Bijoy", "Induja", "Jerin", "Josmy"
+  ];
+
+  const TOTAL_QUESTIONS = 15;
+  const PRIZES = [
+    "₹1,000", "₹2,000", "₹3,000", "₹5,000", "₹10,000",
+    "₹20,000", "₹40,000", "₹80,000", "₹1,60,000", "₹3,20,000",
+    "₹6,40,000", "₹12,50,000", "₹25,00,000", "₹50,00,000", "₹1 കോടി"
+  ];
+  const MILESTONES = [4, 9, 14]; // Q5 (₹10,000), Q10 (₹3,20,000), Q15 (₹1 കോടി)
+
+  const HOST_LOCK_LINES = [
+    "ഉറപ്പാണോ? കമ്പ്യൂട്ടർ ജീ, ലോക്ക് ചെയ്യട്ടെ?",
+    "നന്നായി ആലോചിച്ചല്ലോ? ലോക്ക് ചെയ്യാം അല്ലേ?",
+    "മുഖത്ത് നല്ല കോൺഫിഡൻസ് ഉണ്ടല്ലോ... ലോക്ക് ചെയ്യട്ടെ?",
+    "മാറ്റാൻ ആഗ്രഹമില്ലല്ലോ? ലോക്ക് ചെയ്യുകയാണ്!"
+  ];
+
+  const HOST_WIN_LINES = [
+    "അടിപൊളി! കൃത്യമായ ഉത്തരം! വലിയൊരു കയ്യടി! 👏",
+    "കമ്പ്യൂട്ടർ ജി സമ്മതിച്ചു! കറക്റ്റ് ആൻസർ! 🔥",
+    "സൂപ്പർ! ക്ലാസ്സിന്റെ മുഴുവൻ രഹസ്യങ്ങളും അറിയാമല്ലോ! 😎",
+    "കറക്റ്റ്! ഇനി അടുത്ത ലെവലിലേക്ക് കടക്കാം!"
+  ];
+
+  // --- GAME STATE ---
+  let playerName = "Contestant";
+  let sessionQuestions = [];
+  let currentIdx = 0;
+  let currentOptions = [];
+  let selectedOptIdx = null;
+  let isLocked = false;
+  let timerInterval = null;
+  let timeLeft = 45;
+  let used5050 = false;
+  let usedPoll = false;
+  let usedAsk = false;
+
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function buildSessionQuestions() {
+    const pairQuestions = QUESTION_BANK.filter(item => item.pairId === 'beauty_pair');
+    const otherQuestions = shuffle(QUESTION_BANK.filter(item => item.pairId !== 'beauty_pair'));
+
+    // Pick 15 random questions initially
+    const initialPick = shuffle(QUESTION_BANK).slice(0, TOTAL_QUESTIONS);
+    const hasPair = initialPick.some(item => item.pairId === 'beauty_pair');
+
+    let finalList = [];
+    if (hasPair) {
+      // If either of the paired questions is selected, include BOTH together consecutively
+      const nonPairPicked = initialPick.filter(item => item.pairId !== 'beauty_pair');
+      while (nonPairPicked.length < TOTAL_QUESTIONS - 2) {
+        const nextExtra = otherQuestions.find(q => !nonPairPicked.includes(q));
+        if (nextExtra) nonPairPicked.push(nextExtra);
+        else break;
+      }
+      const base = shuffle(nonPairPicked).slice(0, TOTAL_QUESTIONS - 2);
+      const orderedPair = shuffle(pairQuestions); // Randomize which of the two comes first
+      const insertAt = Math.floor(Math.random() * (base.length + 1));
+      finalList = [
+        ...base.slice(0, insertAt),
+        ...orderedPair,
+        ...base.slice(insertAt)
+      ];
+    } else {
+      finalList = initialPick;
+    }
+
+    return finalList.map(item => {
+      let opts = [...item.options];
+      if (opts.length > 4) {
+        const distractors = shuffle(opts.filter(o => o !== item.ans)).slice(0, 3);
+        opts = [item.ans, ...distractors];
+      }
+      return {
+        q: item.q,
+        options: shuffle(opts),
+        ans: item.ans
+      };
+    });
+  }
+
+  function backToIntro() {
+    clearInterval(timerInterval);
+    closeModal('end-modal');
+    closeModal('lifeline-modal');
+    document.getElementById('game-screen').style.display = 'none';
+    document.getElementById('intro-screen').style.display = 'flex';
+  }
+
+  function startGame() {
+    initAudio();
+    const inputName = document.getElementById('player-name-input').value.trim();
+    playerName = inputName || "Adholokam Star";
+
+    closeModal('end-modal');
+    closeModal('lifeline-modal');
+
+    sessionQuestions = buildSessionQuestions();
+    currentIdx = 0;
+    used5050 = false;
+    usedPoll = false;
+    usedAsk = false;
+
+    document.getElementById('ll-5050').disabled = false;
+    document.getElementById('ll-poll').disabled = false;
+    document.getElementById('ll-ask').disabled = false;
+
+    document.getElementById('intro-screen').style.display = 'none';
+    document.getElementById('game-screen').style.display = 'grid';
+    document.getElementById('hud-name').textContent = `👤 ${playerName}`;
+
+    loadQuestion();
+  }
+
+  function loadQuestion() {
+    clearInterval(timerInterval);
+    selectedOptIdx = null;
+    isLocked = false;
+
+    const qObj = sessionQuestions[currentIdx];
+    currentOptions = qObj.options;
+
+    document.getElementById('hud-prize').textContent =
+      currentIdx === 0 ? 'Won: ₹0' : `Won: ${PRIZES[currentIdx - 1]}`;
+    document.getElementById('q-meta').textContent =
+      `QUESTION ${currentIdx + 1} OF ${TOTAL_QUESTIONS} • ${PRIZES[currentIdx]}`;
+    document.getElementById('q-text').textContent = qObj.q;
+
+    const hostIntro = currentIdx === 0
+      ? `നമസ്കാരം ${playerName}! നിങ്ങൾക്കും ആകാം അധോലോകേശ്വരനിലേക്ക് സ്വാഗതം. ഇതാ ആദ്യ ചോദ്യം!`
+      : `${playerName}, ഇതാ ${PRIZES[currentIdx]}-നുള്ള ചോദ്യം നിങ്ങളുടെ സ്ക്രീനിൽ!`;
+    document.getElementById('host-text').textContent = hostIntro;
+
+    document.getElementById('btn-lock').style.display = 'none';
+    document.getElementById('btn-next').style.display = 'none';
+    document.getElementById('btn-quit').style.display = currentIdx > 0 ? 'inline-block' : 'none';
+
+    const grid = document.getElementById('options-grid');
+    grid.innerHTML = '';
+    const labels = ['A', 'B', 'C', 'D'];
+
+    currentOptions.forEach((optText, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.id = `opt-${i}`;
+      btn.onclick = () => selectOption(i);
+      btn.innerHTML = `<span class="opt-label">${labels[i]}:</span> <span>${optText}</span>`;
+      grid.appendChild(btn);
+    });
+
+    renderLadder();
+    startTimer();
+  }
+
+  function startTimer() {
+    const timerEl = document.getElementById('timer-display');
+    timerEl.classList.remove('danger');
+
+    // First 10 questions: 45s timer; Final 5 questions: No timer (∞)
+    if (currentIdx >= 10) {
+      timerEl.textContent = '∞';
+      return;
+    }
+
+    timeLeft = 45;
+    timerEl.textContent = timeLeft;
+
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      timerEl.textContent = timeLeft;
+      if (timeLeft <= 10) timerEl.classList.add('danger');
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        handleTimeUp();
+      }
+    }, 1000);
+  }
+
+  function handleTimeUp() {
+    if (isLocked) return;
+    isLocked = true;
+    playSfx('wrong');
+    const qObj = sessionQuestions[currentIdx];
+    const correctIdx = currentOptions.indexOf(qObj.ans);
+    document.getElementById(`opt-${correctIdx}`).classList.add('correct');
+    document.getElementById('host-text').textContent = `അയ്യോ! സമയം കഴിഞ്ഞു പോയി! ശരിയായ ഉത്തരം "${qObj.ans}" ആയിരുന്നു.`;
+    setTimeout(() => endGame(false, true), 1600);
+  }
+
+  function selectOption(idx) {
+    if (isLocked) return;
+    playSfx('select');
+    selectedOptIdx = idx;
+
+    for (let i = 0; i < 4; i++) {
+      document.getElementById(`opt-${i}`).classList.remove('selected');
+    }
+    document.getElementById(`opt-${idx}`).classList.add('selected');
+
+    const line = HOST_LOCK_LINES[Math.floor(Math.random() * HOST_LOCK_LINES.length)];
+    document.getElementById('host-text').textContent = line;
+    document.getElementById('btn-lock').style.display = 'block';
+  }
+
+  function lockAnswer() {
+    if (isLocked || selectedOptIdx === null) return;
+    isLocked = true;
+    clearInterval(timerInterval);
+    playSfx('lock');
+
+    document.getElementById('btn-lock').style.display = 'none';
+    document.getElementById('btn-quit').style.display = 'none';
+    document.getElementById('host-text').textContent = "ലോക്ക് ചെയ്തു... നമുക്ക് നോക്കാം ശരിയാണോ എന്ന്...";
+
+    const qObj = sessionQuestions[currentIdx];
+    const chosenText = currentOptions[selectedOptIdx];
+    const correctIdx = currentOptions.indexOf(qObj.ans);
+
+    setTimeout(() => {
+      if (chosenText === qObj.ans) {
+        playSfx('correct');
+        document.getElementById(`opt-${selectedOptIdx}`).classList.remove('selected');
+        document.getElementById(`opt-${selectedOptIdx}`).classList.add('correct');
+
+        if (currentIdx === TOTAL_QUESTIONS - 1) {
+          document.getElementById('host-text').textContent = `🎉 അഭിനന്ദനങ്ങൾ ${playerName}! നിങ്ങളാണ് പുതിയ അധോലോകേശ്വരൻ! ₹1 കോടി സ്വന്തമാക്കി!`;
+          setTimeout(() => endGame(true, false), 1500);
+        } else {
+          const winLine = HOST_WIN_LINES[Math.floor(Math.random() * HOST_WIN_LINES.length)];
+          document.getElementById('host-text').textContent = winLine;
+          document.getElementById('btn-next').style.display = 'block';
+        }
+      } else {
+        playSfx('wrong');
+        document.getElementById(`opt-${selectedOptIdx}`).classList.remove('selected');
+        document.getElementById(`opt-${selectedOptIdx}`).classList.add('wrong');
+        document.getElementById(`opt-${correctIdx}`).classList.add('correct');
+        document.getElementById('host-text').textContent =
+          `അയ്യോ! തെറ്റിപ്പോയി ${playerName}... ശരിയായ ഉത്തരം "${qObj.ans}" ആയിരുന്നു!`;
+        setTimeout(() => endGame(false, false), 1800);
+      }
+    }, 950);
+  }
+
+  function nextQuestion() {
+    currentIdx++;
+    loadQuestion();
+  }
+
+  function quitGame() {
+    if (isLocked) return;
+    clearInterval(timerInterval);
+    const wonAmount = currentIdx > 0 ? PRIZES[currentIdx - 1] : "₹0";
+    showEndModal("💼", "Smart Decision!", wonAmount,
+      `കൃത്യ സമയത്ത് ക്വിറ്റ് ചെയ്തു! ${playerName} ${wonAmount} സ്വന്തമാക്കി മടങ്ങുന്നു. കയ്യടി! 👏`);
+  }
+
+  function getSafePrize() {
+    if (currentIdx > 9) return PRIZES[9]; // ₹3,20,000
+    if (currentIdx > 4) return PRIZES[4]; // ₹10,000
+    return "₹0";
+  }
+
+  function endGame(wonAll, timeUp) {
+    if (wonAll) {
+      showEndModal("👑", "ADHOLOKESHVARAN!", "₹1 കോടി",
+        `അഭിനന്ദനങ്ങൾ ${playerName}! ക്ലാസ്സിലെ 15 ചോദ്യങ്ങൾക്കും കൃത്യമായി ഉത്തരം നൽകി നിങ്ങൾ MAC അധോലോകത്തിന്റെ പുതിയ കോടീശ്വരനായിരിക്കുന്നു! 🔥`);
+    } else {
+      const safe = getSafePrize();
+      const reason = timeUp ? "സമയം കഴിഞ്ഞു പോയി!" : "ഉത്തരം തെറ്റിപ്പോയി!";
+      showEndModal("😅", reason, safe,
+        `സാരമില്ല ${playerName}! ${safe !== "₹0" ? `സേഫ് ലെവൽ എത്തിയതുകൊണ്ട് ${safe} നിങ്ങൾക്ക് സ്വന്തം!` : "അടുത്ത തവണ ഒന്നുകൂടി ശ്രമിച്ചു നോക്കൂ!"}`);
+    }
+  }
+
+  function showEndModal(emoji, title, prize, msg) {
+    document.getElementById('end-emoji').textContent = emoji;
+    document.getElementById('end-title').textContent = title;
+    document.getElementById('end-prize').textContent = prize;
+    document.getElementById('end-msg').textContent = msg;
+    document.getElementById('end-modal').style.display = 'flex';
+  }
+
+  // --- LIFELINES ---
+  function use5050() {
+    if (used5050 || isLocked) return;
+    used5050 = true;
+    document.getElementById('ll-5050').disabled = true;
+    playSfx('select');
+
+    const qObj = sessionQuestions[currentIdx];
+    const wrongIndices = [];
+    currentOptions.forEach((opt, i) => {
+      if (opt !== qObj.ans) wrongIndices.push(i);
+    });
+
+    const toHide = shuffle(wrongIndices).slice(0, 2);
+    toHide.forEach(i => {
+      const btn = document.getElementById(`opt-${i}`);
+      btn.classList.add('hidden-5050');
+      if (selectedOptIdx === i) {
+        btn.classList.remove('selected');
+        selectedOptIdx = null;
+        document.getElementById('btn-lock').style.display = 'none';
+      }
+    });
+
+    document.getElementById('host-text').textContent = "കമ്പ്യൂട്ടർ ജീ, രണ്ട് തെറ്റായ ഉത്തരങ്ങൾ മായ്ച്ചു കളയൂ! (50:50 Used)";
+  }
+
+  function useAudiencePoll() {
+    if (usedPoll || isLocked) return;
+    usedPoll = true;
+    document.getElementById('ll-poll').disabled = true;
+    playSfx('select');
+
+    const qObj = sessionQuestions[currentIdx];
+    const correctIdx = currentOptions.indexOf(qObj.ans);
+    const labels = ['A', 'B', 'C', 'D'];
+
+    const correctPct = Math.floor(Math.random() * 25) + 52;
+    let remaining = 100 - correctPct;
+    const pcts = [0, 0, 0, 0];
+    pcts[correctIdx] = correctPct;
+
+    const others = [0, 1, 2, 3].filter(i => i !== correctIdx);
+    others.forEach((idx, pos) => {
+      if (pos === others.length - 1) {
+        pcts[idx] = remaining;
+      } else {
+        const val = Math.floor(Math.random() * (remaining + 1));
+        pcts[idx] = val;
+        remaining -= val;
+      }
+    });
+
+    document.getElementById('ll-modal-title').textContent = "📊 Audience Poll Result";
+    document.getElementById('ll-modal-body').innerHTML = `
+      <div class="poll-bars">
+        ${labels.map((l, i) => `
+          <div class="poll-col">
+            <div class="poll-pct">${pcts[i]}%</div>
+            <div class="poll-fill" style="height:${Math.max(12, pcts[i] * 1.2)}px;"></div>
+            <div class="poll-lbl">${l}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    document.getElementById('lifeline-modal').style.display = 'flex';
+  }
+
+  function useAskSomeone() {
+    if (usedAsk || isLocked) return;
+    usedAsk = true;
+    document.getElementById('ll-ask').disabled = true;
+    playSfx('select');
+
+    const qObj = sessionQuestions[currentIdx];
+    const correctIdx = currentOptions.indexOf(qObj.ans);
+    const labels = ['A', 'B', 'C', 'D'];
+
+    const caller = CLASSMATES[Math.floor(Math.random() * CLASSMATES.length)];
+    const confident = Math.random() < 0.85;
+    const guessText = confident ? `${labels[correctIdx]} (${qObj.ans})` : `${labels[(correctIdx + 1) % 4]} (${currentOptions[(correctIdx + 1) % 4]})`;
+
+    const quotes = [
+      `"അളിയാ എനിക്ക് 100% ഉറപ്പാണ്, അത് Option ${guessText} തന്നെ! ധൈര്യമായിട്ട് ലോക്ക് ചെയ്തോ!"`,
+      `"എടാ നമ്മുടെ ക്ലാസ്സിൽ ഇതൊക്കെ എല്ലാവർക്കും അറിയാലോ... Option ${guessText} ആണ് ശരി!"`,
+      `"എന്റെ ഓർമ്മ ശരിയാണെങ്കിൽ Option ${guessText} തന്നെ ആയിരിക്കും. ലോക്ക് ചെയ്യ്!"`
+    ];
+    const pickedQuote = quotes[Math.floor(Math.random() * quotes.length)];
+
+    document.getElementById('ll-modal-title').textContent = `📞 Asking ${caller}...`;
+    document.getElementById('ll-modal-body').innerHTML = `
+      <div style="font-size:2.4rem; margin-top:10px;">🗣️</div>
+      <div style="font-size:0.85rem; color:var(--gold-bright); font-weight:700; margin-top:4px;">${caller} says:</div>
+      <div class="friend-quote">${pickedQuote}</div>
+    `;
+    document.getElementById('lifeline-modal').style.display = 'flex';
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).style.display = 'none';
+  }
+
+  function renderLadder() {
+    const list = document.getElementById('ladder-list');
+    list.innerHTML = PRIZES.map((p, idx) => {
+      const classes = ['ladder-step'];
+      if (MILESTONES.includes(idx)) classes.push('milestone');
+      if (idx === currentIdx) classes.push('current');
+      else if (idx < currentIdx) classes.push('passed');
+      return `<div class="${classes.join(' ')}"><span>${idx + 1}</span><span>${p}</span></div>`;
+    }).join('');
+  }
+</script>
+</body>
+</html>
